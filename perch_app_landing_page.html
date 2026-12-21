@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perch — A little room to feel.</title>
+  <meta name="description" content="Perch is a cozy daily check-in app. One mood, a little story. Share with close friends in Nests, anonymously in The Sky, or privately in your Journal." />
+
+  <!-- Google Fonts: Lora (warm serif) & Inter (clean sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration matching the Perch app palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            peach: '#F6E5DA',
+            'peach-dark': '#ECD3C3',
+            terracotta: '#7D3E2B',
+            'terracotta-dark': '#643021',
+            charcoal: '#2B2623',
+            muted: '#6D655E',
+            borderwarm: '#EAE3D8',
+            sage: '#EBF1E8',
+            'sage-dark': '#4D6B4B',
+            skysoft: '#E6F0FA',
+            'sky-dark': '#2A5B84',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px -12px rgba(43, 38, 35, 0.08)',
+            phone: '0 20px 45px -15px rgba(43, 38, 35, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Embedded Styles -->
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2B2623;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hover lift for cards & phone frames */
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Aspect ratio helper for 9:19.5 modern phone screens */
+    .aspect-phone {
+      aspect-ratio: 9 / 19.5;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION
+       ===================================================================== -->
+  <header class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-6 flex items-center justify-between">
+    <!-- Brand Mark + Wordmark -->
+    <a href="#" class="flex items-center gap-3 group focus:outline-none">
+      <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+        <!-- Minimal White Bird SVG Icon -->
+        <svg class="w-6 h-6 text-cream" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.5 7.5c-.9-.2-1.8 0-2.5.4-.6-.9-1.6-1.4-2.8-1.4-1.8 0-3.3 1.4-3.4 3.2-2.6.1-5.1 1.2-6.8 3.2L4.2 15c-.3.3-.2.9.2 1.1.4.2.9.1 1.2-.2l1-.9c.4.4.9.8 1.5 1.1v2.2c0 .4.3.7.7.7h.5c.4 0 .7-.3.7-.7v-1.6c.5.1 1 .1 1.5.1 2.9 0 5.5-1.7 6.7-4.3.4-.8.6-1.6.7-2.5.9-.3 1.7-.9 2.2-1.7.3-.4.1-1-.4-1.1l.8-.2z"/>
+        </svg>
+      </div>
+      <span class="font-serif text-2xl font-medium tracking-tight text-charcoal">Perch</span>
+    </a>
+
+    <!-- Clean Anchor Navigation -->
+    <nav aria-label="Primary navigation" class="flex items-center gap-5 sm:gap-7 text-sm font-medium text-muted">
+      <a href="#features" class="hover:text-terracotta transition-colors">Features</a>
+      <a href="#screenshots" class="hover:text-terracotta transition-colors">Screenshots</a>
+      <a href="#download" class="px-4 py-2 rounded-full bg-peach text-terracotta hover:bg-peach-dark transition-colors">Download</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- =====================================================================
+         2. HERO SECTION (Soft Peach Card)
+         ===================================================================== -->
+    <section class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-2 pb-16 sm:pb-24">
+      <div class="bg-peach rounded-[2rem] p-8 sm:p-12 md:p-14 border border-borderwarm/60 shadow-soft overflow-hidden relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+          
+          <!-- Hero Copy & Store Buttons -->
+          <div class="md:col-span-7 z-10 text-center md:text-left">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-4">
+              A Daily Check-In
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.12] text-charcoal mb-4">
+              A little room<br class="hidden sm:inline" /> to feel.
+            </h1>
+            <p class="text-base sm:text-lg text-muted max-w-md mx-auto md:mx-0 mb-8 leading-relaxed">
+              One mood, a little story. A warm, quiet app for sharing how you really are—with the people who matter most.
+            </p>
+
+            <!-- Store Download Buttons (Hero) -->
+            <!-- EDIT THESE LINKS: Replace #app-store and #google-play with your real store URLs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5">
+              <!-- Apple App Store Button -->
+              <a href="#app-store"
+                 aria-label="Download Perch on the Apple App Store"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-charcoal text-cream hover:bg-terracotta transition-colors shadow-sm">
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
+                </svg>
+                <div class="text-left leading-tight">
+                  <div class="text-[10px] opacity-80 font-medium">Download on the</div>
+                  <div class="text-sm font-semibold">App Store</div>
+                </div>
+              </a>
+
+              <!-- Google Play Button -->
+              <a href="#google-play"
+                 aria-label="Get Perch on Google Play"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-cream text-charcoal border border-borderwarm hover:border-terracotta/40 hover:bg-white transition-colors shadow-sm">
+                <svg class="w-5 h-5 fill-current shrink-0 text-terracotta" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.436V3.25c0-.56.23-1.066.609-1.436zm11.202 11.205l2.573 2.573-11.27 6.462 8.697-9.035zm3.671-2.094l2.742 1.573c.768.44.768 1.564 0 2.004l-2.742 1.573-2.905-2.905 2.905-2.245zM6.114 1.946l11.27 6.462-2.573 2.573-8.697-9.035z"/>
+                </svg>
+                <div class="text-left leading-tight">
+                  <div class="text-[10px] text-muted font-medium">Get it on</div>
+                  <div class="text-sm font-semibold">Google Play</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Warm Minimal Bird Illustration SVG -->
+          <div class="md:col-span-5 flex justify-center md:justify-end">
+            <svg class="w-64 sm:w-72 md:w-80 h-auto drop-shadow-sm" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of a small brown bird perched on a branch">
+              <!-- Warm sun dot -->
+              <circle cx="258" cy="52" r="10" fill="#D49B4B" />
+              <!-- Branch -->
+              <path d="M48 214C112 220 198 202 268 164" stroke="#B67956" stroke-width="8" stroke-linecap="round" />
+              <!-- Small sage leaves on branch -->
+              <path d="M254 172C264 162 271 149 266 138C255 144 250 158 254 172Z" fill="#7D8C5B" />
+              <path d="M262 174C275 170 288 171 294 180C282 186 270 182 262 174Z" fill="#6D7A4D" />
+              <!-- Bird legs -->
+              <path d="M148 188L145 212M145 212L134 214M145 212L153 216" stroke="#5A3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M182 184L185 206M185 206L174 209M185 206L194 209" stroke="#5A3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Bird body (cream belly) -->
+              <path d="M84 128C88 86 122 56 164 56C204 56 228 84 242 126C252 132 266 134 276 130C264 168 228 196 174 196C118 196 80 168 84 128Z" fill="#FDF7EE" />
+              <!-- Bird back & terracotta breast -->
+              <path d="M84 128C86 86 122 56 164 56C204 56 228 84 242 126C252 132 266 134 276 130C262 162 232 186 188 193C166 184 148 164 148 136C148 106 122 102 84 128Z" fill="#A55233" />
+              <!-- Bird dark espresso head cap -->
+              <path d="M84 124C88 84 122 56 164 56C180 56 196 62 208 72C194 94 172 108 134 114C112 117 96 120 84 124Z" fill="#5A3428" />
+              <!-- Bird wing (deep espresso) -->
+              <path d="M138 138C152 116 186 112 220 132C242 145 256 144 268 138C250 166 218 182 178 176C150 172 130 154 138 138Z" fill="#6E3B2B" />
+              <!-- Beak -->
+              <path d="M86 112L58 119L86 129Z" fill="#643627" />
+              <!-- Eye -->
+              <circle cx="110" cy="108" r="4.5" fill="#2B2623" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FEATURES SECTION ("How Perch works")
+         ===================================================================== -->
+    <section id="features" class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2">
+          How Perch Works
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mb-3">
+          Three cozy spaces for every mood
+        </h2>
+        <p class="text-muted text-base leading-relaxed">
+          Whether you want to check in with close friends, share anonymously, or write just for yourself, Perch gives you the right room.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Feature 1: Your Nests (Sage / Terracotta cozy theme) -->
+        <article class="bg-white rounded-3xl p-7 border border-borderwarm shadow-soft hover-lift flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-sage flex items-center justify-center text-sage-dark">
+              <!-- Leaf / Branch icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta bg-peach/70 px-3 py-1 rounded-full">
+              Invite Only
+            </span>
+          </div>
+          <h3 class="font-serif text-xl font-medium text-charcoal mb-2">Your Nests</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Private, cozy circles for close friends and old friends. Create your own nest or join one with an invite link—no algorithms, no noise.
+          </p>
+        </article>
+
+        <!-- Feature 2: The Sky (Soft Sky Blue accent) -->
+        <article class="bg-skysoft rounded-3xl p-7 border border-[#D4E4F4] shadow-soft hover-lift flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center text-sky-dark">
+              <!-- Cloud icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-dark bg-white/70 px-3 py-1 rounded-full">
+              Public Feed
+            </span>
+          </div>
+          <h3 class="font-serif text-xl font-medium text-charcoal mb-2">The Sky</h3>
+          <p class="text-sm text-[#4A6178] leading-relaxed">
+            Share your mood and a little story with the wider world under a separate bird name. Feel seen without the pressure of your real identity.
+          </p>
+        </article>
+
+        <!-- Feature 3: My Journal (Warm neutral cream card) -->
+        <article class="bg-white rounded-3xl p-7 border border-borderwarm shadow-soft hover-lift flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#F3EEE7] flex items-center justify-center text-terracotta">
+              <!-- Open Book / Journal icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted bg-[#F3EEE7] px-3 py-1 rounded-full">
+              Private
+            </span>
+          </div>
+          <h3 class="font-serif text-xl font-medium text-charcoal mb-2">My Journal</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            A quiet space just for you. Reflect on your day, log daily check-ins, and look back on how your moods and stories evolve over time.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. APP SCREENSHOTS SECTION (3 Phone-Frame Placeholders)
+         ===================================================================== -->
+    <section id="screenshots" class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2">
+          A Peek Inside
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mb-3">
+          Designed to feel calm
+        </h2>
+        <p class="text-muted text-base leading-relaxed">
+          Soft colors, gentle typography, and zero clutter. Here is what Perch looks like on your phone.
+        </p>
+      </div>
+
+      <!-- 3-Column Phone Frame Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 items-start justify-items-center">
+        
+        <!-- Screenshot 1: Home & Daily Check-in -->
+        <figure class="w-full max-w-[270px] flex flex-col items-center">
+          <div class="w-full aspect-phone rounded-[2.5rem] p-2.5 bg-charcoal shadow-phone hover-lift">
+            <div class="w-full h-full rounded-[2rem] bg-cream overflow-hidden relative flex flex-col items-center justify-center border border-borderwarm/40">
+              <!-- Subtle phone speaker notch -->
+              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-charcoal rounded-full z-10"></div>
+
+              <!--
+                REPLACE WITH YOUR SCREENSHOT:
+                Uncomment the <img> tag below and put your file at images/home.png
+              -->
+              <!-- <img src="images/home.png" alt="Perch Home and Daily Check-in screen" class="w-full h-full object-cover" /> -->
+
+              <!-- Placeholder content (remove once you add your <img>) -->
+              <div class="p-6 text-center flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-peach flex items-center justify-center text-terracotta">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <p class="font-serif text-base text-charcoal">Home Screenshot</p>
+                <p class="text-xs text-muted leading-relaxed">
+                  Swap in <code class="bg-peach/60 px-1.5 py-0.5 rounded text-terracotta font-mono">images/home.png</code>
+                </p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-5 font-serif text-base text-charcoal text-center">
+            Home &amp; Daily Check-in
+          </figcaption>
+        </figure>
+
+        <!-- Screenshot 2: Your Nests -->
+        <figure class="w-full max-w-[270px] flex flex-col items-center sm:mt-6">
+          <div class="w-full aspect-phone rounded-[2.5rem] p-2.5 bg-charcoal shadow-phone hover-lift">
+            <div class="w-full h-full rounded-[2rem] bg-cream overflow-hidden relative flex flex-col items-center justify-center border border-borderwarm/40">
+              <!-- Subtle phone speaker notch -->
+              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-charcoal rounded-full z-10"></div>
+
+              <!--
+                REPLACE WITH YOUR SCREENSHOT:
+                Uncomment the <img> tag below and put your file at images/nests.png
+              -->
+              <!-- <img src="images/nests.png" alt="Perch Your Nests screen" class="w-full h-full object-cover" /> -->
+
+              <!-- Placeholder content (remove once you add your <img>) -->
+              <div class="p-6 text-center flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sage flex items-center justify-center text-sage-dark">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <p class="font-serif text-base text-charcoal">Nests Screenshot</p>
+                <p class="text-xs text-muted leading-relaxed">
+                  Swap in <code class="bg-sage px-1.5 py-0.5 rounded text-sage-dark font-mono">images/nests.png</code>
+                </p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-5 font-serif text-base text-charcoal text-center">
+            Your Nests
+          </figcaption>
+        </figure>
+
+        <!-- Screenshot 3: My Journal -->
+        <figure class="w-full max-w-[270px] flex flex-col items-center">
+          <div class="w-full aspect-phone rounded-[2.5rem] p-2.5 bg-charcoal shadow-phone hover-lift">
+            <div class="w-full h-full rounded-[2rem] bg-cream overflow-hidden relative flex flex-col items-center justify-center border border-borderwarm/40">
+              <!-- Subtle phone speaker notch -->
+              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-charcoal rounded-full z-10"></div>
+
+              <!--
+                REPLACE WITH YOUR SCREENSHOT:
+                Uncomment the <img> tag below and put your file at images/journal.png
+              -->
+              <!-- <img src="images/journal.png" alt="Perch My Journal screen" class="w-full h-full object-cover" /> -->
+
+              <!-- Placeholder content (remove once you add your <img>) -->
+              <div class="p-6 text-center flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-skysoft flex items-center justify-center text-sky-dark">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <p class="font-serif text-base text-charcoal">Journal Screenshot</p>
+                <p class="text-xs text-muted leading-relaxed">
+                  Swap in <code class="bg-skysoft px-1.5 py-0.5 rounded text-sky-dark font-mono">images/journal.png</code>
+                </p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-5 font-serif text-base text-charcoal text-center">
+            My Journal
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FINAL DOWNLOAD CALL TO ACTION
+         ===================================================================== -->
+    <section id="download" class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-20 sm:pb-24">
+      <div class="bg-peach rounded-[2rem] p-10 sm:p-14 text-center border border-borderwarm/60 shadow-soft">
+        <div class="w-12 h-12 rounded-2xl bg-terracotta mx-auto mb-5 flex items-center justify-center shadow-sm">
+          <svg class="w-7 h-7 text-cream" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 7.5c-.9-.2-1.8 0-2.5.4-.6-.9-1.6-1.4-2.8-1.4-1.8 0-3.3 1.4-3.4 3.2-2.6.1-5.1 1.2-6.8 3.2L4.2 15c-.3.3-.2.9.2 1.1.4.2.9.1 1.2-.2l1-.9c.4.4.9.8 1.5 1.1v2.2c0 .4.3.7.7.7h.5c.4 0 .7-.3.7-.7v-1.6c.5.1 1 .1 1.5.1 2.9 0 5.5-1.7 6.7-4.3.4-.8.6-1.6.7-2.5.9-.3 1.7-.9 2.2-1.7.3-.4.1-1-.4-1.1l.8-.2z"/>
+          </svg>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mb-3">
+          Find your perch today.
+        </h2>
+        <p class="text-muted text-base max-w-md mx-auto mb-8 leading-relaxed">
+          Available on iOS and Android. Free to download, quiet by design.
+        </p>
+
+        <!-- EDIT THESE LINKS: Replace #app-store and #google-play with your real store URLs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#app-store"
+             aria-label="Download Perch on the Apple App Store"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-2xl bg-charcoal text-cream hover:bg-terracotta transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
+            </svg>
+            <div class="text-left leading-tight">
+              <div class="text-[10px] opacity-80 font-medium">Download on the</div>
+              <div class="text-sm font-semibold">App Store</div>
+            </div>
+          </a>
+
+          <a href="#google-play"
+             aria-label="Get Perch on Google Play"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-2xl bg-cream text-charcoal border border-borderwarm hover:border-terracotta/40 hover:bg-white transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current shrink-0 text-terracotta" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.436V3.25c0-.56.23-1.066.609-1.436zm11.202 11.205l2.573 2.573-11.27 6.462 8.697-9.035zm3.671-2.094l2.742 1.573c.768.44.768 1.564 0 2.004l-2.742 1.573-2.905-2.905 2.905-2.245zM6.114 1.946l11.27 6.462-2.573 2.573-8.697-9.035z"/>
+            </svg>
+            <div class="text-left leading-tight">
+              <div class="text-[10px] text-muted font-medium">Get it on</div>
+              <div class="text-sm font-semibold">Google Play</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER
+       ===================================================================== -->
+  <footer class="w-full border-t border-borderwarm py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <p>&copy; 2026 Perch. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <!-- EDIT THESE LINKS: Update with your real pages and email -->
+        <a href="#privacy" class="hover:text-terracotta transition-colors">Privacy</a>
+        <a href="#terms" class="hover:text-terracotta transition-colors">Terms</a>
+        <a href="mailto:hello@perchapp.example" class="hover:text-terracotta transition-colors">hello@perchapp.example</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
